@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chinook Customers</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Chinook CRM</h1>
+        <p>Employee access to customers</p>
+      </header>
+
+      <section id="login-section" class="card">
+        <h2>Login</h2>
+        <form id="login-form">
+          <label>
+            Employee ID
+            <input type="number" id="employeeId" min="1" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="password" required />
+          </label>
+          <button type="submit">Sign in</button>
+          <p class="hint">Default password: Jo5hu4!</p>
+          <p id="login-error" class="error"></p>
+        </form>
+      </section>
+
+      <section id="password-section" class="card hidden">
+        <h2>Change Password</h2>
+        <form id="password-form">
+          <label>
+            Current password
+            <input type="password" id="oldPassword" required />
+          </label>
+          <label>
+            New password
+            <input type="password" id="newPassword" required />
+          </label>
+          <button type="submit">Update</button>
+          <p class="hint">6-14 chars, 3 of 4 categories (upper, lower, number, symbol).</p>
+          <p id="password-error" class="error"></p>
+        </form>
+      </section>
+
+      <section id="app-section" class="card hidden">
+        <div class="toolbar">
+          <div>
+            <strong id="employee-name"></strong>
+            <span id="employee-role" class="chip"></span>
+          </div>
+          <button id="logout-button" class="ghost">Logout</button>
+        </div>
+
+        <form id="filter-form" class="filters">
+          <label>
+            Name
+            <input type="text" id="filter-name" placeholder="e.g. Laura" />
+          </label>
+          <label>
+            City
+            <input type="text" id="filter-city" placeholder="e.g. Paris" />
+          </label>
+          <label>
+            Country
+            <input type="text" id="filter-country" placeholder="e.g. USA" />
+          </label>
+          <button type="submit">Filter</button>
+        </form>
+
+        <div id="customers" class="list"></div>
+        <p id="app-error" class="error"></p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

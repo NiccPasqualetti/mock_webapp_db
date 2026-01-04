@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      CHINOOK_DB_PATH: /data/Chinook_Sqlite.sqlite
+      JWT_SECRET: change-me
+    volumes:
+      - ./Chinook_Sqlite.sqlite:/data/Chinook_Sqlite.sqlite
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8000:80"
